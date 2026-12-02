@@ -1,0 +1,7 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {isSolanaMint,safeHttps,validContract,buyLink,esc,contract} from '../src/components/ui.js';
+test('Solana addresses must decode to 32 bytes',()=>{assert.equal(isSolanaMint('So11111111111111111111111111111111111111112'),true);assert.equal(isSolanaMint('1'.repeat(32)),true);assert.equal(isSolanaMint('z'.repeat(44)),false);assert.equal(isSolanaMint('0x1234'),false);assert.equal(isSolanaMint(''),false);});
+test('Unsafe or missing URLs are rejected',()=>{assert.equal(safeHttps('javascript:alert(1)'),'');assert.equal(safeHttps('http://example.org'),'');assert.equal(safeHttps('https://user@example.org'),'');assert.equal(safeHttps('https://app.nightowl.com/owl-ai'),'https://app.nightowl.com/owl-ai');});
+test('Default contract is intentionally disabled',()=>{assert.equal(validContract,false);assert.equal(buyLink,'');assert.match(contract(),/disabled/);assert.match(contract(),/Contract not verified/);});
+test('HTML escaping',()=>{assert.equal(esc('<script>'), '&lt;script&gt;');});
+
+test('v0.8 app CTA target is consistent',async()=>{const {config}=await import('../src/config/project.config.js');const {launch,appLink}=await import('../src/components/ui.js');assert.equal(config.appUrl,'https://app.nightowl.com/owl-ai');assert.match(launch(),/href="https:\/\/app\.nightowl\.com\/owl-ai"/);assert.match(appLink('Explore Chat'),/href="https:\/\/app\.nightowl\.com\/owl-ai"/);});
