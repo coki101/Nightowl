@@ -1,31 +1,37 @@
-# Nightowl AI — Landing v2
+# Nightowl AI
 
-Landing informativa independiente en español. HTML/CSS/JS, sin dependencias, sin conexión de wallet ni transacciones.
+Landing informativa independiente en español. HTML, CSS y JavaScript, sin dependencias de ejecución, cuentas de usuario ni conexión de billetera.
 
-## Local
+## Vista previa local
 
-`python -m http.server 8787 --bind 127.0.0.1 --directory public`
-
-Abre http://127.0.0.1:8787. Para comprobar JS: `node --check public/main.js`.
+Desde la raíz, ejecuta `python -m http.server 8787 --bind 127.0.0.1 --directory public` y abre http://127.0.0.1:8787. Usa un servidor HTTP para que el navegador pueda leer la configuración. Para revisar la sintaxis de JavaScript, ejecuta `node --check public/main.js`.
 
 ## Configuración
 
-Edita `public/config.json`. El CA se muestra completo en el header y se puede copiar cuando contiene un mint Solana válido (base58 de 32 bytes). Esta comprobación es sintáctica, no demuestra que sea el token oficial. Deja `token.contract` y `token.buyUrl` vacíos hasta verificar ambos con el emisor. Buy-in $OWL enlaza por defecto al Token Center oficial; con CA válido y URL HTTPS configurada, enlaza a la URL de compra indicada. `socials` acepta objetos con `label` y `url` HTTPS.
+Edita `public/config.json`. Los valores son públicos.
+
+- `token.ticker` y `token.network` muestran el símbolo y la red. OWL y Solana proceden del Token Center.
+- `token.contract` muestra la dirección completa y habilita su copia. Déjalo vacío hasta verificar el dato con la fuente oficial o el emisor.
+- `token.buyUrl` debe ser un enlace HTTPS verificado. Buy-in enlaza a la sección Token mientras falte la configuración. Con dirección, red, símbolo y URL configurados, dirige al destino de compra.
+- `socials` admite objetos con `label` y `url` HTTPS. Por ejemplo, usa el nombre de la red como etiqueta y su perfil verificado como URL.
+- Launch App abre https://app.nightowl.com/owl-ai1-.
 
 ## Render
 
-Se conserva `render.yaml` y Static Site. Build Command: `node --check public/main.js`. Publish Directory: `public`.
+1. Sube el contenido completo del proyecto a un repositorio Git conectado a tu cuenta de Render.
+2. En Render, crea un Blueprint y selecciona el repositorio. La definición `render.yaml` configura un Static Site y publica `public`.
+3. También puedes crear un Static Site manualmente con Build Command `node --check public/main.js` y Publish Directory `public`.
+4. Visita la URL que te asigna Render. Para actualizar la configuración, guarda los cambios en el repositorio y ejecuta un nuevo despliegue.
 
-## Recursos gráficos
+## Fuentes y gráficos
 
-Cinco ilustraciones SVG originales, con lienzo 3840 × 2160, geometría tridimensional proyectada y sombreado procedural. Son ilustraciones vectoriales escalables, no imágenes rasterizadas ni renders fotorealistas. Se conservó el favicon de la marca; se retiraron las cinco imágenes WebP anteriores. Los recursos están en `public/assets`.
+Consultadas el 2 de diciembre de 2026.
 
-## Fuentes
+- Aplicación y captura adjunta. Referencia para la estética y los modos Chat, Hatch y Build.
+- https://nightowl.com/landing/ — Smart Routing, agentes en beta, construcción de apps y Parliament.
+- https://nightowl.com/token-center — ticker OWL, red Solana y uso previsto para servicios de IA. La dirección del token queda vacía hasta disponer de una fuente verificable.
+- https://render.com/docs/blueprint-spec — definición del sitio estático.
 
-Consultadas el 2 de diciembre de 2026:
-- https://nightowl.com/ — plataforma, modelos, agentes y características previstas.
-- https://nightowl.com/landing/ — Chat, Hatch, Build y Parliament.
-- https://nightowl.com/token-center — ticker, red, venta anunciada para el 8 de diciembre de 2026, entrega prevista para el 5 de enero de 2027 y condiciones.
-- https://app.nightowl.com/owl-ai1- — enlace de Launch App proporcionado por el usuario; la vista directa no pudo verificarse.
+Los gráficos 3D son originales para esta landing. El logo del búho también se utiliza como favicon.
 
-No se ha confirmado un CA oficial. Las fechas y características futuras están sujetas a cambios. Esta landing no representa a Nightowl AI, Inc.
+Las variantes -4k.webp se exportaron a 3840 × 2160 mediante reescalado de originales de 1672 × 941. La web utiliza variantes WebP optimizadas.
