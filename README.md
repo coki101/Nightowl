@@ -35,3 +35,7 @@ Consultadas el 2 de diciembre de 2026.
 Los gráficos 3D son originales para esta landing. El logo del búho también se utiliza como favicon.
 
 Las variantes -4k.webp se exportaron a 3840 × 2160 mediante reescalado de originales de 1672 × 941. La web utiliza variantes WebP optimizadas.
+
+## Nightowl Premium — imágenes generadas
+
+La interfaz admite seis recursos WebP con transparencia en `public/assets/`: premium-hero.webp, premium-chat.webp, premium-hatch.webp, premium-build.webp, premium-token.webp y premium-parliament.webp. Copia el paquete de imágenes en la raíz del repositorio. La web los detecta y usa automáticamente; mientras falten, conserva las imágenes anteriores de portada y token y oculta los gráficos opcionales. No cambia la configuración de Render, token o redes sociales. Los recursos se optimizaron a resolución original (1254 × 1254 o 1536 × 1024); no son 4K nativo.
