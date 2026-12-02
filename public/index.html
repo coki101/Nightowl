@@ -3,118 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d12">
-<meta name="description" content="Descubre Nightowl AI: conversa con modelos de inteligencia artificial, crea agentes y construye aplicaciones.">
-<title>Nightowl AI — Intelligence without limits</title>
+<meta name="theme-color" content="#080b10">
+<meta name="description" content="Explora Nightowl AI: inteligencia multimodelo, agentes y creación de aplicaciones en una plataforma.">
+<title>Nightowl AI — Intelligence, orchestrated.</title>
 <link rel="icon" href="assets/owl.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-<script defer src="main.js"></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script defer src="main.js?v=4"></script>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
-<header class="header">
-  <div class="shell header-layout">
-    <a class="brand" href="#inicio" aria-label="Nightowl AI, inicio"><img src="assets/owl.svg" alt="" width="44" height="44"><span>nightowl<span class="brand-dot">.</span><small>AI ECOSYSTEM</small></span></a>
+<header class="masthead">
+  <div class="container header-grid">
+    <a class="brand" href="#inicio" aria-label="Nightowl AI, inicio"><img src="assets/owl.svg" width="40" height="40" alt=""><span>nightowl<b>.</b><small>INTELLIGENCE PLATFORM</small></span></a>
     <div class="contract">
-      <div class="contract-info"><span class="contract-label"><span class="status-dot"></span> CONTRACT ADDRESS <span data-network>· SOLANA</span></span><code id="contract-address" data-ca>CA pendiente de verificación</code></div>
-      <button id="copy" type="button" disabled aria-label="Copiar CA completo"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copiar</span></button>
-      <span id="copy-status" role="status"></span>
+      <div class="contract-body"><div class="contract-label"><span class="dot"></span> TOKEN CA <span data-network>· SOLANA</span></div><code data-ca id="contract-address">Pendiente de verificación</code></div>
+      <button id="copy" disabled type="button" aria-label="Copiar dirección del token"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copiar</span></button><span id="copy-status" role="status"></span>
     </div>
-    <div class="header-actions"><a class="button secondary" href="https://nightowl.com/token-center" data-buy>Buy-in $OWL</a><a class="button primary" href="https://app.nightowl.com/owl-ai1-">Launch App <span aria-hidden="true">↗</span></a></div>
+    <div class="header-actions"><a class="button ghost" href="https://nightowl.com/token-center" data-buy>Buy-in $OWL</a><a class="button primary" href="https://app.nightowl.com/owl-ai1-">Launch App <span aria-hidden="true">↗</span></a></div>
   </div>
 </header>
 <main id="main">
 <section class="hero" id="inicio" aria-labelledby="hero-title">
-  <div class="hero-grid-pattern" aria-hidden="true"></div>
-  <div class="shell hero-layout">
+  <div class="hero-scene" aria-hidden="true"><div class="starfield"></div><div class="scene-grid"></div><div class="scene-glow"></div><div class="hero-ring ring-a"></div><div class="hero-ring ring-b"></div><div class="hero-ring ring-c"></div><div class="hero-floor"></div></div>
+  <div class="container hero-layout">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="status-dot"></span> THE NIGHTOWL AI ECOSYSTEM</p>
-      <h1 id="hero-title">Piensa.<br>Delega.<br><em>Construye.</em></h1>
-      <p class="hero-lead">Una plataforma de IA para pasar de una pregunta a un proyecto. Accede a distintos modelos, configura agentes y crea aplicaciones desde un solo lugar.</p>
-      <div class="actions"><a class="button primary large" href="https://app.nightowl.com/owl-ai1-">Explorar Nightowl <span aria-hidden="true">↗</span></a><a class="button secondary large" href="#plataforma">Cómo funciona <span aria-hidden="true">↓</span></a></div>
-      <div class="hero-footnote"><span class="mini-mark" aria-hidden="true">✦</span><span>Una interfaz. Tres formas de trabajar con IA.</span></div>
+      <div class="overline"><span class="dot"></span><span>NIGHTOWL / INTELLIGENCE ECOSYSTEM</span></div>
+      <h1 id="hero-title">Intelligence.<br><em>Orchestrated.</em></h1>
+      <p class="hero-lead">De una pregunta a una aplicación. Descubre un espacio de trabajo que reúne modelos de IA, agentes especializados y herramientas de creación.</p>
+      <div class="actions"><a class="button primary xl" href="https://app.nightowl.com/owl-ai1-">Launch App <span aria-hidden="true">↗</span></a><a class="button ghost xl" href="#workspace">Explorar plataforma <span aria-hidden="true">↓</span></a></div>
+      <div class="hero-modes"><span>CHAT</span><i></i><span>HATCH</span><i></i><span>BUILD</span></div>
     </div>
-    <figure class="hero-art">
-      <div class="orbital-system" aria-hidden="true"><i></i><i></i><i></i></div>
-      <span class="visual-coord" aria-hidden="true">NO.01 / NIGHTOWL<br>ART DIRECTION • 3D</span>
-      <img src="assets/premium-hero.webp" alt="Búho robótico tridimensional de titanio con ojos turquesa" width="1254" height="1254" fetchpriority="high">
-      <span class="art-caption" aria-hidden="true"><b>OWL AI</b><span>INTELLIGENCE IN FOCUS</span></span>
-    </figure>
-  </div>
-  <div class="shell hero-index" aria-label="Explorar las funcionalidades">
-    <a href="#chat"><span class="index-number">01</span><span><b>Chat</b><small>Consulta y crea</small></span><span class="index-arrow" aria-hidden="true">↗</span></a>
-    <a href="#hatch"><span class="index-number">02</span><span><b>Hatch</b><small>Configura agentes</small></span><span class="index-arrow" aria-hidden="true">↗</span></a>
-    <a href="#build"><span class="index-number">03</span><span><b>Build</b><small>Desarrolla aplicaciones</small></span><span class="index-arrow" aria-hidden="true">↗</span></a>
-  </div>
-</section>
-<section class="shell platform" id="plataforma" aria-labelledby="platform-title">
-  <div class="section-intro">
-    <div><p class="eyebrow"><span class="rule"></span> 01 / EXPLORE THE PLATFORM</p><h2 id="platform-title">Tu objetivo.<br><em>El modo adecuado.</em></h2></div>
-    <p>Nightowl propone tres maneras de trabajar con inteligencia artificial. Elige la que mejor se adapte a lo que necesitas hacer.</p>
-  </div>
-  <article class="feature" id="chat" aria-labelledby="chat-title">
-    <div class="feature-copy">
-      <div class="feature-meta"><span class="chapter">01 — CHAT</span><span class="pill">MULTIMODEL AI</span></div>
-      <h3 id="chat-title">Una pregunta.<br>Distintas inteligencias.</h3>
-      <p>Usa diferentes modelos de IA desde una misma interfaz. Selecciona el modelo manualmente o utiliza Smart Routing para que Nightowl elija uno para tu consulta.</p>
-      <ul class="feature-list"><li>Conversaciones y análisis de información</li><li>Generación de imágenes, vídeo y voz</li><li>Selección de modelos y Smart Routing</li></ul>
-      <div class="prompt"><span>EJEMPLO DE USO</span><p>«Analiza este documento y extrae las ideas clave».</p></div>
-      <a class="inline-link" href="https://app.nightowl.com/owl-ai1-">Explorar Chat <span aria-hidden="true">↗</span></a>
-    </div>
-    <figure class="feature-art"><div class="art-orbit" aria-hidden="true"></div><img src="assets/premium-chat.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Esfera metálica de inteligencia artificial con nodos orbitales"><figcaption>01 / MULTIMODEL CORE</figcaption></figure>
-  </article>
-  <article class="feature reverse" id="hatch" aria-labelledby="hatch-title">
-    <div class="feature-copy">
-      <div class="feature-meta"><span class="chapter">02 — HATCH</span><span class="pill">AI AGENTS · BETA</span></div>
-      <h3 id="hatch-title">De una tarea<br>a un agente.</h3>
-      <p>Describe lo que necesitas y configura un Nightowl especializado. Nightowl OS permite organizar y seguir tareas de varios pasos.</p>
-      <ul class="feature-list"><li>Agentes configurados con lenguaje natural</li><li>Organización de tareas y objetivos</li><li>Seguimiento del trabajo desde Nightowl OS</li></ul>
-      <div class="prompt"><span>EJEMPLO DE USO</span><p>«Organiza estas notas y prepara un informe semanal».</p></div>
-      <a class="inline-link" href="https://app.nightowl.com/owl-ai1-">Explorar Hatch <span aria-hidden="true">↗</span></a>
-    </div>
-    <figure class="feature-art"><div class="art-orbit" aria-hidden="true"></div><img src="assets/premium-hatch.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Cápsula futurista de incubación de agentes de IA"><figcaption>02 / AGENT INCUBATION</figcaption></figure>
-  </article>
-  <article class="feature" id="build" aria-labelledby="build-title">
-    <div class="feature-copy">
-      <div class="feature-meta"><span class="chapter">03 — BUILD</span><span class="pill">APP CREATION</span></div>
-      <h3 id="build-title">De una idea<br>a algo que funciona.</h3>
-      <p>Describe una aplicación o un sitio web y utiliza Build para empezar a crearlo. Desarrolla el concepto y refina el resultado desde el entorno de Nightowl.</p>
-      <ul class="feature-list"><li>Creación de sitios web y aplicaciones</li><li>Instrucciones en lenguaje natural</li><li>Exploración de proyectos en Parliament</li></ul>
-      <div class="prompt"><span>EJEMPLO DE USO</span><p>«Crea un sitio web para presentar mi nuevo proyecto».</p></div>
-      <a class="inline-link" href="https://app.nightowl.com/owl-ai1-">Explorar Build <span aria-hidden="true">↗</span></a>
-    </div>
-    <figure class="feature-art"><div class="art-orbit" aria-hidden="true"></div><img src="assets/premium-build.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Arquitectura digital modular de metal y cristal holográfico"><figcaption>03 / APPLICATION ENGINE</figcaption></figure>
-  </article>
-</section>
-<section class="workflow" aria-labelledby="flow-title">
-  <div class="shell">
-    <div class="section-intro"><div><p class="eyebrow"><span class="rule"></span> 02 / WORKFLOW</p><h2 id="flow-title">Así empieza<br><em>tu próximo proyecto.</em></h2></div><p>Un proceso sencillo para descubrir la plataforma y convertir tus instrucciones en resultados que puedas revisar.</p></div>
-    <ol class="steps"><li><span class="step-index">01</span><h3>Define el objetivo.</h3><p>Explica qué necesitas resolver, crear o investigar.</p></li><li><span class="step-index">02</span><h3>Elige una herramienta.</h3><p>Usa Chat, Hatch o Build según tu tipo de tarea.</p></li><li><span class="step-index">03</span><h3>Refina el resultado.</h3><p>Revisa lo que genera la IA y ajusta tus instrucciones.</p></li></ol>
-    <a class="inline-link" href="https://app.nightowl.com/owl-ai1-">Empezar en Nightowl <span aria-hidden="true">↗</span></a>
-  </div>
-</section>
-<section class="shell ecosystem" id="parliament" aria-labelledby="parliament-title">
-  <div class="ecosystem-art"><img src="assets/premium-parliament.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Tres agentes robóticos conectados mediante interfaces holográficas"></div>
-  <div class="ecosystem-copy"><p class="eyebrow"><span class="rule"></span> 03 / THE PARLIAMENT</p><h2 id="parliament-title">Descubre lo que<br>otros <em>construyen.</em></h2><p>Parliament es el espacio comunitario de Nightowl para explorar agentes, aplicaciones y recursos multimedia. Consulta la plataforma para conocer qué opciones están disponibles.</p><div class="category-list"><span>01 / AGENTS</span><span>02 / APPS</span><span>03 / MEDIA</span></div><a class="inline-link" href="https://nightowl.com/landing/">Conocer Parliament <span aria-hidden="true">↗</span></a></div>
-</section>
-<section class="token-section" id="token" aria-labelledby="token-title">
-  <div class="shell token-layout">
-    <figure class="token-art"><div class="coin-orbit" aria-hidden="true"></div><img src="assets/premium-token.webp" alt="Representación conceptual del token OWL con emblema de búho" width="1254" height="1254" loading="lazy" decoding="async"><figcaption>OWL / CONCEPT ART</figcaption></figure>
-    <div class="token-copy"><p class="eyebrow"><span class="rule"></span> 04 / TOKEN UTILITY</p><h2 id="token-title">El papel de <em>$OWL.</em></h2><p>Nightowl presenta OWL como un token de utilidad previsto para servicios de cómputo de inteligencia artificial. Verifica las condiciones, disponibilidad y dirección del token con el emisor.</p>
-      <dl class="token-facts"><div><dt>TICKER</dt><dd data-ticker>$OWL</dd></div><div><dt>NETWORK</dt><dd data-chain>Solana</dd></div><div><dt>UTILITY</dt><dd>AI compute</dd></div></dl>
-      <div class="actions"><a class="button primary large" data-buy href="https://nightowl.com/token-center">Buy-in $OWL <span aria-hidden="true">↗</span></a><a class="button secondary large" href="https://nightowl.com/token-center">Token Center ↗</a></div>
-      <p class="risk" id="buy-status">CA no verificado. El botón Buy-in dirige al Token Center oficial. Los criptoactivos implican riesgo de pérdida.</p>
+    <div class="hero-visual">
+      <div class="visual-annotation annotation-top" aria-hidden="true"><span>NO / 001</span><i></i><strong>OWL AI</strong></div>
+      <img class="hero-owl" src="assets/premium-hero.webp" alt="Búho robótico tridimensional con placas de titanio e iluminación turquesa" width="1254" height="1254" fetchpriority="high">
+      <div class="visual-annotation annotation-bottom" aria-hidden="true"><i></i><span>INTELLIGENCE<br>IN FOCUS</span></div>
+      <div class="visual-node node-chat"><span class="node-symbol" aria-hidden="true">◈</span><span>Chat<small>Models</small></span></div>
+      <div class="visual-node node-hatch"><span class="node-symbol" aria-hidden="true">✦</span><span>Hatch<small>Agents</small></span></div>
+      <div class="visual-node node-build"><span class="node-symbol" aria-hidden="true">▦</span><span>Build<small>Apps</small></span></div>
     </div>
   </div>
+  <div class="container hero-bottom"><div><span class="line-icon"></span> ONE CONNECTED WORKSPACE</div><a href="#workspace">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a><span>01 — 05</span></div>
 </section>
-<section class="shell faq" aria-labelledby="faq-title"><div><p class="eyebrow"><span class="rule"></span> 05 / FAQ</p><h2 id="faq-title">Lo esencial,<br><em>antes de empezar.</em></h2></div><div class="questions">
-  <details><summary>¿Qué es Nightowl AI?<span aria-hidden="true"></span></summary><p>Una plataforma que reúne modelos de IA, agentes y creación de aplicaciones en distintos modos de trabajo.</p></details>
-  <details><summary>¿Qué diferencia hay entre Chat, Hatch y Build?<span aria-hidden="true"></span></summary><p>Chat está orientado a consultas y generación de contenido; Hatch a configurar agentes; Build a desarrollar aplicaciones y webs.</p></details>
-  <details><summary>¿Dónde puedo verificar el CA de OWL?<span aria-hidden="true"></span></summary><p>En el <a href="https://nightowl.com/token-center">Token Center oficial</a>. Comprueba siempre que la dirección y la red coincidan con las publicadas por el emisor.</p></details>
-  <details><summary>¿Esta landing es la aplicación oficial?<span aria-hidden="true"></span></summary><p>No. Es una página informativa independiente. Launch App te lleva directamente a la aplicación original.</p></details>
+<nav class="section-nav" aria-label="Navegación de contenido"><div class="container nav-layout"><a href="#workspace"><span>01</span> Workspace</a><a href="#capabilities"><span>02</span> Capabilities</a><a href="#parliament"><span>03</span> Parliament</a><a href="#token"><span>04</span> Token</a><a href="#faq"><span>05</span> FAQ</a></div></nav>
+
+<section class="container section workspace-section" id="workspace" aria-labelledby="workspace-title">
+  <div class="section-head"><div><p class="overline"><span class="serial">01</span> THE WORKSPACE</p><h2 id="workspace-title">Una interfaz.<br><em>Tres formas de crear.</em></h2></div><p>Explora cómo se organiza el entorno de Nightowl y qué tipo de trabajo puedes realizar con cada modo.</p></div>
+  <div class="workspace-shell">
+    <div class="window-bar"><div class="window-lights" aria-hidden="true"><i></i><i></i><i></i></div><span>nightowl / workspace</span><span class="window-label">CONCEPT PREVIEW</span></div>
+    <div class="workspace-grid">
+      <aside class="workspace-sidebar"><div class="workspace-brand"><img src="assets/owl.svg" width="27" height="27" alt=""> Nightowl</div><p class="ui-label">WORKSPACE</p>
+        <div class="workspace-tabs" role="tablist" aria-label="Modos de Nightowl" aria-orientation="vertical">
+          <button id="tab-chat" role="tab" aria-controls="panel-chat" aria-selected="true"><span class="tab-icon" aria-hidden="true">◈</span><span>Chat<small>Inteligencia multimodelo</small></span><b>01</b></button>
+          <button id="tab-hatch" role="tab" aria-controls="panel-hatch" aria-selected="false" tabindex="-1"><span class="tab-icon" aria-hidden="true">✦</span><span>Hatch<small>Agentes IA · beta</small></span><b>02</b></button>
+          <button id="tab-build" role="tab" aria-controls="panel-build" aria-selected="false" tabindex="-1"><span class="tab-icon" aria-hidden="true">▦</span><span>Build<small>Aplicaciones y webs</small></span><b>03</b></button>
+        </div><div class="sidebar-bottom"><span class="dot"></span> GUÍA INTERACTIVA</div>
+      </aside>
+      <div class="workspace-content">
+        <article class="workspace-panel" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat" tabindex="0">
+          <div class="panel-top"><span class="panel-tag">SMART ROUTING</span><span>01 / CHAT</span></div><div class="panel-main"><div><h3>¿Qué quieres<br>investigar hoy?</h3><p>Consulta distintos modelos de inteligencia artificial, selecciona uno o utiliza Smart Routing.</p><div class="prompt-example"><span>PROMPT DE EJEMPLO</span><p>Analiza estas notas y extrae las ideas clave.</p></div><div class="tool-chips"><span>Texto</span><span>Imagen</span><span>Vídeo</span><span>Voz</span></div></div><img src="assets/premium-chat.webp" width="1254" height="1254" alt="Núcleo orbital de inteligencia artificial" decoding="async"></div><div class="panel-bottom"><span>Explora las posibilidades en la aplicación original.</span><a href="https://app.nightowl.com/owl-ai1-">Open Chat ↗</a></div>
+        </article>
+        <article class="workspace-panel" id="panel-hatch" role="tabpanel" aria-labelledby="tab-hatch" tabindex="0" hidden>
+          <div class="panel-top"><span class="panel-tag">AI AGENTS · BETA</span><span>02 / HATCH</span></div><div class="panel-main"><div><h3>Tu tarea.<br>Tu propio agente.</h3><p>Describe el objetivo de un Nightowl y organiza tareas de varios pasos desde Nightowl OS.</p><div class="prompt-example"><span>INSTRUCCIÓN DE EJEMPLO</span><p>Organiza estas notas y prepara un informe semanal.</p></div><div class="tool-chips"><span>Objetivo</span><span>Instrucciones</span><span>Seguimiento</span></div></div><img src="assets/premium-hatch.webp" width="1254" height="1254" alt="Cápsula luminosa de incubación de agentes" loading="lazy" decoding="async"></div><div class="panel-bottom"><span>Consulta las funciones disponibles en beta.</span><a href="https://app.nightowl.com/owl-ai1-">Open Hatch ↗</a></div>
+        </article>
+        <article class="workspace-panel" id="panel-build" role="tabpanel" aria-labelledby="tab-build" tabindex="0" hidden>
+          <div class="panel-top"><span class="panel-tag">APP CREATION</span><span>03 / BUILD</span></div><div class="panel-main"><div><h3>Imagina.<br>Describe. Construye.</h3><p>Utiliza instrucciones en lenguaje natural para empezar a crear sitios web y aplicaciones.</p><div class="prompt-example"><span>PROYECTO DE EJEMPLO</span><p>Crea una landing para presentar un producto.</p></div><div class="tool-chips"><span>Concepto</span><span>Prototipo</span><span>Refinamiento</span></div></div><img src="assets/premium-build.webp" width="1254" height="1254" alt="Arquitectura digital modular" loading="lazy" decoding="async"></div><div class="panel-bottom"><span>Prueba Build desde la plataforma original.</span><a href="https://app.nightowl.com/owl-ai1-">Open Build ↗</a></div>
+        </article>
+      </div>
+    </div>
+  </div>
+  <p class="preview-note">Visualización conceptual de las funcionalidades. No es una captura ni ejecuta modelos de IA.</p>
+</section>
+
+<section class="container section capabilities" id="capabilities" aria-labelledby="capabilities-title">
+  <div class="section-head"><div><p class="overline"><span class="serial">02</span> CORE CAPABILITIES</p><h2 id="capabilities-title">Más allá<br>de <em>una conversación.</em></h2></div><p>Tres herramientas con propósitos diferentes, conectadas por una misma idea: trabajar con IA desde un único entorno.</p></div>
+  <div class="bento-grid">
+    <article class="bento bento-chat"><div class="bento-art"><img src="assets/premium-chat.webp" width="1254" height="1254" loading="lazy" decoding="async" alt=""></div><div class="bento-copy"><span class="bento-kicker">01 / CHAT</span><h3>Encuentra el modelo<br>para tu pregunta.</h3><p>Smart Routing, selección de modelos y generación multimedia desde Chat.</p><a class="text-link" href="#workspace" data-open-tab="chat">Explorar Chat <span>↗</span></a></div></article>
+    <article class="bento bento-hatch"><div class="bento-copy"><span class="bento-kicker">02 / HATCH · BETA</span><h3>Configura agentes.<br>Organiza el trabajo.</h3><p>Define tareas en lenguaje natural y sigue su ejecución en Nightowl OS.</p><a class="text-link" href="#workspace" data-open-tab="hatch">Explorar Hatch <span>↗</span></a></div><div class="bento-art"><img src="assets/premium-hatch.webp" width="1254" height="1254" loading="lazy" decoding="async" alt=""></div></article>
+    <article class="bento bento-build"><div class="bento-copy"><span class="bento-kicker">03 / BUILD</span><h3>Convierte una idea<br>en un proyecto.</h3><p>Crea aplicaciones y sitios web a partir de tus instrucciones.</p><a class="text-link" href="#workspace" data-open-tab="build">Explorar Build <span>↗</span></a></div><div class="bento-art"><img src="assets/premium-build.webp" width="1254" height="1254" loading="lazy" decoding="async" alt=""></div></article>
+  </div>
+  <div class="process-line"><div><span>01</span><strong>Define el objetivo.</strong></div><span class="process-arrow" aria-hidden="true">→</span><div><span>02</span><strong>Elige tu modo.</strong></div><span class="process-arrow" aria-hidden="true">→</span><div><span>03</span><strong>Refina el resultado.</strong></div></div>
+</section>
+
+<section class="parliament-section" id="parliament" aria-labelledby="parliament-title"><div class="container parliament-layout">
+  <div class="parliament-copy"><p class="overline"><span class="serial">03</span> THE PARLIAMENT</p><h2 id="parliament-title">La inteligencia<br>es <em>colectiva.</em></h2><p>Parliament es el espacio comunitario de Nightowl para descubrir agentes, aplicaciones y contenido multimedia. Explora las posibilidades y consulta las funciones disponibles.</p><div class="parliament-types"><span>Agents</span><span>Apps</span><span>Media</span></div><a class="button ghost xl" href="https://nightowl.com/landing/">Explorar el ecosistema ↗</a></div>
+  <div class="parliament-art"><img src="assets/premium-parliament.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Tres agentes robóticos interconectados mediante interfaces holográficas"></div>
 </div></section>
-<section class="shell end-cta" aria-labelledby="end-title"><p class="eyebrow">YOUR NEXT IDEA STARTS HERE</p><h2 id="end-title">Es hora de <em>explorar.</em></h2><a class="button primary large" href="https://app.nightowl.com/owl-ai1-">Launch App <span aria-hidden="true">↗</span></a></section>
+
+<section class="container section token-section" id="token" aria-labelledby="token-title">
+  <div class="token-stage"><div class="token-grid-art" aria-hidden="true"></div><div class="token-content"><p class="overline"><span class="serial">04</span> TOKENIZED COMPUTE</p><h2 id="token-title">El ecosistema.<br><em>El token $OWL.</em></h2><p>OWL es el token de utilidad que Nightowl prevé utilizar para servicios de cómputo de inteligencia artificial. Consulta al emisor para conocer su disponibilidad y condiciones.</p><div class="actions"><a class="button primary xl" href="https://nightowl.com/token-center" data-buy>Buy-in $OWL ↗</a><a class="button ghost xl" href="https://nightowl.com/token-center">Token Center ↗</a></div><p class="risk" id="buy-status">CA pendiente de verificación. Buy-in abre el Token Center oficial. Los criptoactivos implican riesgo de pérdida.</p></div><figure class="coin-visual"><div class="coin-rings" aria-hidden="true"></div><img src="assets/premium-token.webp" alt="Ilustración conceptual de una moneda OWL de titanio" width="1254" height="1254" loading="lazy" decoding="async"><figcaption>OWL / CONCEPT ART</figcaption></figure><dl class="token-stats"><div><dt>TICKER</dt><dd data-ticker>$OWL</dd></div><div><dt>NETWORK</dt><dd data-chain>Solana</dd></div><div><dt>PROPOSED UTILITY</dt><dd>AI compute</dd></div></dl></div>
+</section>
+
+<section class="container section faq-section" id="faq" aria-labelledby="faq-title"><div class="faq-heading"><p class="overline"><span class="serial">05</span> FAQ</p><h2 id="faq-title">Todo lo que<br>necesitas <em>saber.</em></h2></div><div class="faq-list"><details><summary>¿Qué es Nightowl AI?<span aria-hidden="true"></span></summary><p>Una plataforma que reúne conversaciones con modelos, agentes y creación de aplicaciones.</p></details><details><summary>¿Qué diferencia hay entre Chat, Hatch y Build?<span aria-hidden="true"></span></summary><p>Chat está pensado para consultar y crear contenido, Hatch para configurar agentes y Build para desarrollar aplicaciones o webs.</p></details><details><summary>¿Dónde verifico el CA del token?<span aria-hidden="true"></span></summary><p>Consulta el <a href="https://nightowl.com/token-center">Token Center oficial</a> y contrasta cualquier dirección con la publicada por el emisor.</p></details><details><summary>¿Esta es la aplicación oficial?<span aria-hidden="true"></span></summary><p>No. Es una página informativa independiente. Launch App abre la aplicación original.</p></details></div></section>
+<section class="container last-cta"><div><p class="overline">THE NEXT IDEA IS YOURS.</p><h2>Explora <em>Nightowl.</em></h2></div><a class="button primary xl" href="https://app.nightowl.com/owl-ai1-">Launch App ↗</a></section>
 </main>
-<footer class="shell footer"><a class="brand" href="#inicio"><img src="assets/owl.svg" alt="" width="34" height="34"><span>nightowl<span class="brand-dot">.</span></span></a><div class="footer-copy">Landing informativa independiente. Sin afiliación con Nightowl AI, Inc.<br><a href="https://nightowl.com/landing/">Fuente: Nightowl AI</a> · <a href="https://nightowl.com/token-center">Token Center</a></div><nav id="social" aria-label="Redes sociales" hidden></nav><a class="inline-link" href="#inicio">Volver arriba ↑</a></footer>
-</body>
-</html>
+<footer class="container footer"><a class="brand" href="#inicio"><img src="assets/owl.svg" width="34" height="34" alt=""><span>nightowl<b>.</b></span></a><p>Landing informativa independiente. Sin afiliación con Nightowl AI, Inc.<br><a href="https://nightowl.com/landing/">Plataforma oficial</a> · <a href="https://nightowl.com/token-center">Token Center</a></p><nav id="social" aria-label="Redes sociales" hidden></nav><a class="text-link" href="#inicio">Volver arriba ↑</a></footer>
+</body></html>

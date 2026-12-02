@@ -69,3 +69,40 @@
     .then(applyConfig)
     .catch(() => { /* Keep usable HTML defaults and official destinations. */ });
 })();
+
+/* Interactive conceptual workspace, independent from the real Nightowl application. */
+(() => {
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  function activate(tab, focus = false) {
+    if (!tab || !tabs.includes(tab)) return;
+    for (const candidate of tabs) {
+      const active = candidate === tab;
+      candidate.setAttribute('aria-selected', String(active));
+      candidate.tabIndex = active ? 0 : -1;
+      document.getElementById(candidate.getAttribute('aria-controls')).hidden = !active;
+    }
+    if (focus) tab.focus();
+  }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activate(tab));
+    tab.addEventListener('keydown', event => {
+      const targets = {ArrowDown:(index+1)%tabs.length,ArrowRight:(index+1)%tabs.length,ArrowUp:(index+tabs.length-1)%tabs.length,ArrowLeft:(index+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1};
+      if (!Object.hasOwn(targets,event.key)) return;
+      event.preventDefault(); activate(tabs[targets[event.key]],true);
+    });
+  });
+  document.querySelectorAll('[data-open-tab]').forEach(link => link.addEventListener('click', () => activate(document.getElementById('tab-' + link.dataset.openTab))));
+  // Highlight the visible section without hiding any content or blocking scroll.
+  const navigation = [...document.querySelectorAll('.section-nav a')];
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
+      if (!visible) return;
+      for (const link of navigation) {
+        if (link.hash === '#' + visible.target.id) link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      }
+    }, {rootMargin:'-20% 0px -45% 0px',threshold:[0,.2,.6]});
+    for (const link of navigation) { const section = document.getElementById(link.hash.slice(1)); if (section) observer.observe(section); }
+  }
+})();
