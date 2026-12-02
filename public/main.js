@@ -1,103 +1,81 @@
-const tabs = [...document.querySelectorAll('[role="tab"]')];
+/* Public configuration only. No wallet access or transactions are performed. */
+(() => {
+  const clean = value => typeof value === 'string' ? value.trim() : '';
+  const tokenCenter = 'https://nightowl.com/token-center';
 
-function activateTab(tab, focus = false) {
-  for (const candidate of tabs) {
-    const active = candidate === tab;
-    candidate.setAttribute('aria-selected', String(active));
-    candidate.tabIndex = active ? 0 : -1;
-    document.getElementById(candidate.getAttribute('aria-controls')).hidden = !active;
+  function httpsUrl(value) {
+    try {
+      const url = new URL(clean(value));
+      return url.protocol === 'https:' && !url.username && !url.password ? url.href : '';
+    } catch { return ''; }
   }
-  if (focus) tab.focus();
-}
 
-tabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => activateTab(tab));
-  tab.addEventListener('keydown', (event) => {
-    const destinations = {
-      ArrowRight: (index + 1) % tabs.length,
-      ArrowLeft: (index + tabs.length - 1) % tabs.length,
-      Home: 0,
-      End: tabs.length - 1
-    };
-    if (!Object.hasOwn(destinations, event.key)) return;
-    event.preventDefault();
-    activateTab(tabs[destinations[event.key]], true);
-  });
-});
-
-document.querySelectorAll('.modes-strip a').forEach((link) => {
-  link.addEventListener('click', () => activateTab(document.getElementById(link.dataset.select || 'chat')));
-});
-
-function httpsUrl(value) {
-  if (typeof value !== 'string') return '';
-  try {
-    const url = new URL(value);
-    return url.protocol === 'https:' && !url.username && !url.password ? url.href : '';
-  } catch {
-    return '';
+  // Solana mint addresses are base58 strings representing exactly 32 bytes.
+  function solanaMint(value) {
+    if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(value)) return false;
+    const alphabet = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+    let number = 0n;
+    for (const char of value) number = number * 58n + BigInt(alphabet.indexOf(char));
+    const significantBytes = number === 0n ? 0 : Math.ceil(number.toString(16).length / 2);
+    return significantBytes + (value.match(/^1*/)?.[0].length || 0) === 32;
   }
-}
 
-function clean(value) {
-  return typeof value === 'string' ? value.trim() : '';
-}
+  async function copyAddress(address, contract, status) {
+    try {
+      await navigator.clipboard.writeText(contract);
+      status.textContent = 'CA copiado.';
+    } catch {
+      const selection = window.getSelection();
+      if (!selection) { status.textContent = 'Selecciona y copia el CA manualmente.'; return; }
+      const range = document.createRange();
+      range.selectNodeContents(address);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = 'CA seleccionado. Cópialo manualmente.';
+    }
+  }
 
-function applyConfig(config) {
-  const token = config?.token;
-  const contract = clean(token?.contract);
-  const ticker = clean(token?.ticker).replace(/^\$+/, '');
-  const network = clean(token?.network);
-  const buyUrl = httpsUrl(token?.buyUrl);
-  const label = ticker ? 'Buy-in $' + ticker : 'Buy-in';
-  const buy = document.getElementById('token-buy');
-  const shortcut = document.querySelector('[data-buy]');
-  shortcut.textContent = label;
-  if (network) document.querySelector('[data-network]').textContent = '· ' + network;
-  if (contract) {
+  function applyConfig(config) {
+    const token = config?.token;
     const address = document.querySelector('[data-ca]');
-    address.textContent = contract;
+    const network = clean(token?.network) || 'Solana';
+    const ticker = clean(token?.ticker).replace(/^\$+/, '') || 'OWL';
+    const contract = clean(token?.contract);
+    const valid = network.toLowerCase() === 'solana' && solanaMint(contract);
+    const buyUrl = httpsUrl(token?.buyUrl);
     const copy = document.getElementById('copy');
     const status = document.getElementById('copy-status');
-    copy.disabled = false;
-    copy.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(contract);
-        status.textContent = 'CA copiado.';
-      } catch {
-        const range = document.createRange();
-        range.selectNodeContents(address);
-        const selection = window.getSelection();
-        selection.removeAllRanges();
-        selection.addRange(range);
-        status.textContent = 'Dirección seleccionada. Cópiala manualmente.';
-      }
-    });
-  }
-  if (contract && ticker && network && buyUrl) {
-    for (const link of [buy, shortcut]) {
-      link.href = buyUrl;
-      link.textContent = label;
-      link.hidden = false;
+    const notice = document.getElementById('buy-status');
+    document.querySelector('[data-network]').textContent = '· ' + network;
+    if (valid) {
+      address.textContent = contract;
+      copy.disabled = false;
+      copy.addEventListener('click', () => copyAddress(address, contract, status));
+      notice.textContent = 'CA configurado. Contrasta la dirección y el destino con el Token Center oficial antes de comprar.';
+    } else if (contract) {
+      address.textContent = 'CA no válido: comprueba la configuración';
+      notice.textContent = 'La dirección configurada no es un mint de Solana válido. Consulta el Token Center.';
     }
-    document.getElementById('buy-status').textContent = 'Comprueba la red y el CA completo antes de continuar.';
+    // Fail closed to official sale information if the custom configuration is incomplete.
+    for (const link of document.querySelectorAll('[data-buy]')) {
+      link.href = valid && buyUrl ? buyUrl : tokenCenter;
+      link.textContent = 'Buy-in $' + ticker + ' ↗';
+    }
+    const socials = document.getElementById('social');
+    for (const item of Array.isArray(config?.socials) ? config.socials : []) {
+      const href = httpsUrl(item?.url);
+      const label = clean(item?.label);
+      if (!href || !label) continue;
+      const link = document.createElement('a');
+      link.href = href;
+      link.textContent = label;
+      socials.append(link);
+    }
+    socials.hidden = !socials.childElementCount;
   }
-  const socialNav = document.getElementById('social');
-  for (const social of Array.isArray(config?.socials) ? config.socials : []) {
-    const url = httpsUrl(social?.url);
-    const name = clean(social?.label);
-    if (!url || !name) continue;
-    const link = document.createElement('a');
-    link.href = url;
-    link.textContent = name;
-    socialNav.append(link);
-  }
-  socialNav.hidden = !socialNav.childElementCount;
-}
 
-try {
-  const response = await fetch('./config.json', { cache: 'no-cache' });
-  if (response.ok) applyConfig(await response.json());
-} catch {
-  // The page and the official destinations remain available with defaults.
-}
+  fetch('./config.json', { cache: 'no-cache' })
+    .then(response => { if (!response.ok) throw new Error('Config unavailable'); return response.json(); })
+    .then(applyConfig)
+    .catch(() => { /* HTML already contains working official links and safe defaults. */ });
+})();
