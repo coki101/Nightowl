@@ -10,11 +10,17 @@ Para editar la portada, usa `npm run dev`. Ejecuta `npm run check` después de l
 
 ## Configuración
 
-Edita `src/config/project.config.js` para cambiar la URL de la aplicación, el ticker, el contrato de Solana o el enlace de compra. El botón de compra se activa cuando se configura un mint válido y una URL HTTPS. El botón de copia utiliza la dirección completa.
+Después del mint, abre `backend/token.json` y pega la dirección pública del mint de Solana en `contractAddress`. Puedes añadir el enlace HTTPS de compra del mismo token en `buyUrl`. Guarda el archivo, reinicia `npm start` y recarga la portada. El mismo archivo sirve con `npm run dev`.
+
+Mientras `contractAddress` esté vacío, la portada muestra «Contract not verified». Con una dirección en formato válido, aparece el CA completo y se habilita su copia en escritorio y móvil. El botón **Buy $OWL** requiere además el enlace de compra.
+
+La URL de la aplicación y el ticker se editan en `src/config/project.config.js`.
 
 ## Render
 
 El servicio usa `npm run build` para compilar y `npm start` para arrancar. La ruta de salud es `/health`.
+
+Una vez desplegada esta versión, abre **Environment** en tu Web Service y crea `TOKEN_CA` con la dirección pública del mint. Para habilitar la compra, añade también `TOKEN_BUY_URL`. Selecciona **Save and deploy** y recarga la portada cuando finalice el despliegue. El servidor aplica estos valores al arrancar con la compilación existente. Al definir `TOKEN_CA`, el servidor usa el par de variables de Render y descarta el enlace de compra del archivo local.
 
 ## Prueba de navegador
 

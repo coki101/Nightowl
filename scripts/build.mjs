@@ -25,7 +25,7 @@ await cp(resolve(root, 'index.html'), resolve(dist, 'index.html'));
 await cp(resolve(root, 'src'), resolve(dist, 'src'), { recursive: true });
 
 // Keep the cover and every option in its 3D viewer available in production.
-const assets = ['logo.svg', 'images/city.webp', 'images/hero-owl.webp', 'vendor'];
+const assets = ['nightowl-white-owl.svg', 'nightowl-favicon.svg', 'images/city.webp', 'images/hero-owl.webp', 'vendor'];
 for (const name of Object.values(viewerModels)) {
   assets.push(`images/${name}.webp`, `models/${name}.glb`);
 }

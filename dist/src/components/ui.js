@@ -1,9 +1,9 @@
 import {config} from '../config/project.config.js';
+import { isSolanaMint, safeHttps } from '../config/token-validation.js';
+export { isSolanaMint, safeHttps };
 export const esc=(v)=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export function isSolanaMint(s){if(typeof s!=='string'||! /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(s))return false;let n=0n;const alphabet='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';for(const c of s)n=n*58n+BigInt(alphabet.indexOf(c));let bytes=0;while(n){bytes++;n>>=8n;}return bytes+(s.match(/^1*/)?.[0].length??0)===32;}
-export function safeHttps(s){try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?u.href:'';}catch{return '';}}
 export const validContract=isSolanaMint(config.contractAddress);export const buyLink=validContract?safeHttps(config.buyUrl):'';
-export const logo=()=>`<a class="brand" href="#top" aria-label="Nightowl home"><img src="/assets/logo.svg" width="36" height="36" alt=""><span>Nightowl <i>AI</i></span></a>`;
+export const logo=()=>`<a class="brand" href="#top" aria-label="Nightowl home"><img src="/assets/nightowl-white-owl.svg" width="31" height="44" alt=""><span>Nightowl <i>AI</i></span></a>`;
 export const launch=(label='Launch App',extra='')=>`<a class="btn primary ${extra}" href="${esc(safeHttps(config.appUrl))}" target="_blank" rel="noopener noreferrer">${esc(label)} <span aria-hidden="true">↗</span></a>`;
 export const appLink=(label)=>`<a class="btn outline small" href="${esc(safeHttps(config.appUrl))}" target="_blank" rel="noopener noreferrer">${esc(label)} <span aria-hidden="true">↗</span></a>`;
 export const buy=()=>buyLink?`<a class="btn outline" href="${esc(buyLink)}" target="_blank" rel="noopener noreferrer">Buy $${esc(config.ticker)} ↗</a>`:`<button class="btn outline" disabled title="Verified token contract and buy link not configured">Buy $${esc(config.ticker)} <span>↗</span></button>`;
