@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b10">
+  <meta name="description" content="Explora Nightowl AI. Chat multimodelo, agentes y creación de apps en un mismo espacio.">
+  <title>Nightowl AI | Chat, Hatch, Build</title>
+  <link rel="icon" href="assets/owl.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="wrap">
+  <div class="top">
+    <a class="brand" href="#" aria-label="Nightowl AI, inicio"><img src="assets/owl.svg" width="38" height="38" alt=""> Nightowl <span>AI</span></a>
+    <nav aria-label="Navegación principal"><a href="#plataforma">Plataforma</a><a href="#token">Token</a></nav>
+    <div class="actions"><a class="btn small outline" data-buy href="#token">Buy-in</a><a class="btn small" href="https://app.nightowl.com/owl-ai1-">Launch App</a></div>
+  </div>
+  <div class="contract">
+    <strong>CA <span data-network></span></strong>
+    <code data-ca>Pendiente de verificación</code>
+    <button id="copy" type="button" disabled>Copiar CA</button>
+    <span id="copy-status" role="status"></span>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <picture class="hero-art"><source media="(max-width: 700px)" srcset="assets/hero-mobile.webp"><img src="assets/hero.webp" alt="" fetchpriority="high"></picture>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> NIGHTOWL AI</p>
+        <h1 id="hero-title">La inteligencia<br> <em>no duerme.</em></h1>
+        <p class="lede">Conversa con distintos modelos, crea agentes y lleva tus ideas a una app desde un mismo espacio de trabajo.</p>
+        <div class="actions"><a class="btn" href="https://app.nightowl.com/owl-ai1-">Launch App</a><a class="btn outline" href="#plataforma">Explorar plataforma</a></div>
+      </div>
+    </div>
+  </section>
+  <div class="modes-strip"><div class="wrap"><a href="#plataforma">Chat <small>Modelos de IA</small></a><a href="#plataforma" data-select="hatch">Hatch <small>Agentes Nightowls</small></a><a href="#plataforma" data-select="build">Build <small>Apps y sitios web</small></a></div></div>
+  <section class="wrap section" id="plataforma" aria-labelledby="platform-title">
+    <p class="eyebrow"><span></span> LA PLATAFORMA</p>
+    <h2 id="platform-title">De la pregunta al proyecto.</h2>
+    <p class="lede">Elige el modo de trabajo según lo que quieras hacer.</p>
+    <div class="explore">
+      <div class="tabs" role="tablist" aria-label="Modos de Nightowl AI">
+        <button role="tab" id="chat" aria-controls="panel-chat" aria-selected="true">Chat <small>Conversa y compara</small></button>
+        <button role="tab" id="hatch" aria-controls="panel-hatch" aria-selected="false" tabindex="-1">Hatch <small>Crea un agente</small></button>
+        <button role="tab" id="build" aria-controls="panel-build" aria-selected="false" tabindex="-1">Build <small>Construye con IA</small></button>
+      </div>
+      <article id="panel-chat" role="tabpanel" aria-labelledby="chat" tabindex="0">
+        <h3>Una conversación, varios modelos.</h3>
+        <p>Selecciona el modelo para tu consulta o usa Smart Routing para que la plataforma elija uno. Desde el espacio de trabajo también puedes generar imágenes, video y voz.</p>
+        <blockquote>«Dame tres enfoques para presentar este proyecto a un equipo de diseño».</blockquote><small>Ejemplo de prompt</small>
+      </article>
+      <article id="panel-hatch" role="tabpanel" aria-labelledby="hatch" tabindex="0" hidden>
+        <p class="eyebrow">BETA</p><h3>Define la tarea. Dale un agente.</h3>
+        <p>Describe el trabajo de tu Nightowl en lenguaje natural. Nightowl OS permite seguir cómo el agente organiza y ejecuta tareas de varios pasos.</p>
+        <blockquote>«Organiza estas notas y prepara un informe semanal con los cambios más importantes».</blockquote><small>Ejemplo de prompt</small>
+      </article>
+      <article id="panel-build" role="tabpanel" aria-labelledby="build" tabindex="0" hidden>
+        <h3>Convierte una idea en un prototipo.</h3>
+        <p>Describe una app o un sitio web y usa Build para empezar a crearlo dentro de Nightowl. En Parliament puedes explorar proyectos y otros recursos de la comunidad.</p>
+        <blockquote>«Crea un sitio para un estudio creativo con portafolio y formulario de contacto».</blockquote><small>Ejemplo de prompt</small>
+      </article>
+    </div>
+    <a class="text-link" href="https://nightowl.com/landing/">Ver la descripción oficial de la plataforma</a>
+  </section>
+  <section class="wrap section token" id="token" aria-labelledby="token-title">
+    <div class="token-art"><img src="assets/core.webp" loading="lazy" alt="Núcleo 3D de titanio negro iluminado en verde teal"></div>
+    <div class="token-copy">
+      <p class="eyebrow"><span></span> NIGHTOWL TOKEN</p>
+      <h2 id="token-title">Un token para servicios de IA.</h2>
+      <p>Nightowl presenta el token como una forma de pagar servicios de cómputo en su plataforma. Consulta el Token Center para conocer la disponibilidad y las condiciones.</p>
+      <p id="buy-status">Compra pendiente de configuración. Consulta los datos publicados en el Token Center.</p>
+      <div class="actions"><a class="btn" id="token-buy" hidden>Buy-in</a><a class="btn outline" href="https://nightowl.com/token-center">Abrir Token Center</a></div>
+    </div>
+  </section>
+  <section class="wrap section final" aria-labelledby="final-title">
+    <h2 id="final-title">¿Qué vas a crear esta noche?</h2>
+    <a class="btn" href="https://app.nightowl.com/owl-ai1-">Launch App</a>
+  </section>
+</main>
+<footer class="wrap"><a class="brand" href="#"><img src="assets/owl.svg" width="30" height="30" alt=""> Nightowl <span>AI</span></a><p>Sitio informativo independiente. Sin afiliación con Nightowl AI, Inc.</p><nav id="social" aria-label="Redes sociales" hidden></nav></footer>
+</body>
+</html>
